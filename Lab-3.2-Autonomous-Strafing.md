@@ -2,10 +2,9 @@
 <br>
 _It's super important to make sure all your DcMotors have their encoder cords plugged in!_
 
-
 # Dissecting the Components
 
-When we made a TeleOp, we learned that we could add and subtract `drive`, `strafe`, and `turn` components in order to make our Mecanum robot drive intuitively with our joysticks. An important note, however, is that each DcMotor required a different combination of addition and subtraction in order to move properly. It went a bit like this (I'm ignoring the power parameter we used to regulate how fast we went):
+Previously we were only able to move forward, backward, and rotate. However this is pretty limited. We know that when we made TeleOps, our robot has a lot more of a range of motion. We learned that we could add and subtract `drive`, `strafe`, and `turn` components in order to make our Mecanum robot drive and strafe intuitively with our joysticks. An important note to remember, however, is that each DcMotor required a different combination of addition and subtraction in order to move properly. It went a bit like this (I'm ignoring the power parameter we used to regulate how fast we went):
 
 ```Java
 fr.setPower(drive - strafe - turn);
@@ -13,5 +12,71 @@ fl.setPower(drive + strafe + turn);
 br.setPower(drive + strafe - turn);
 bl.setPower(drive - strafe + turn);
 ```
-Let's think about this another way however. 
+Let's think about this another way however. What if our robot was instead a point on a coordinate grid. This point could translate (move in straight lines) in the **x** and **y** direction and rotate. Well our `drive` component is a value that changes our robot's **y**, and our `strafe` component is a value that changes our **x**.
+<br>
 <img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/StrafeDiagram.PNG" width=300 height=300>
+```Java
+// yPow = drive | xPow = strafe | rPow = turn
+fr.setPower(yPow - xPow - rPow);
+fl.setPower(yPow + xPow + rPow);
+br.setPower(yPow + xPow - rPow);
+bl.setPower(yPow - xPow + rPow);
+```
+**So when you think about it, the power components we supply should be proportional to the distances we move in each respective direction.** If our `xPow` is greater than our `yPow`, our robot's distances traveled in the x-direction should be greater than that of the y. If our `xPow` is equal to our `yPow`, we should be moving diagonally, and therefore our x and y distances traveled should be equal. What if we were to dissect these combinations of x, y, and r components to solve for our distances traveled in those respective directions. Well you guys already did this technically. In your `getPosition()` method, you dissected the combinations above to solve for the distance the robot moved in the y direction. Take a look:
+```Java
+public double getPosition(){
+   return fr.getCurrentPosition() + fl.getCurrentPosition() + br.getCurrentPosition() + bl.getCurrentPosition()) / 4.0;
+}
+```
+Let's substitute as a proof of concept. _(Note: This is just pseudocode)_
+```Java
+frDist = yDist - xDist  - rDist
+flDist = yDist + xDist  + rDist
+brDist = yDist + xDist  - rDist
+blDist = yDist - xDist  + rDist
+
+// What are we effectively doing by adding all these motor distances together?
+// The xDist components all cancel out, and so do the rDist components.
+  (yDist - xDist  - rDist)
+  (yDist + xDist  + rDist)
+  (yDist + xDist  - rDist)
++ (yDist - xDist  + rDist)
+__________________________
+=  yDist x 4
+
+// All that is left to do is divide by 4.0 in order to calculate our robot's distance traveled in the y-direction.
+// This all comes together in your getPosition() method as...
+(frDist + flDist + brDist + blDist) / 4.0;
+```
+Cool, right? Now let's solve for the robot's distance traveled in the x-direction. The final equation will look a lot like the way you solved for the y-distance. This is because we need to get the yDist and rDist values to cancel out! Let's bite this problem in pieces by first trying to cancel out the yDist components. If you want to pause and try some algebra for yourself, go for it!
+<br><br><br><br><br><br>
+Solution:
+
+Well first off we know our yDist components need to cancel out. So we probably want to subtract them from each other.
+```Java
+// With our algebra skills we know yDist - yDist = 0
+// Since we have four motors, we just need to do this twice
+(yDist - yDist) + (yDist - yDist) = 0 // I put the parentheses to make things a little clearer
+```
+
+We also know we want our rDist components to cancel out. Remember when we solved for the yDist component? We just summed the motor distances together and the rDist components just canceled out. BUT, we just figured out that we needed to subtract and add our motor distances to cancel out the yDist components. 
+<br>
+So saying `rDist` + `-rDist` + `rDist` + `-rDist` won't work! How can we use subtraction to cancel out our rDist components?
+<br>
+_Hint: (-1) - (-1) = 0_
+<br><br><br><br><br><br>
+Solution:
+
+
+```Java
+// With our algebra skills we know (-rDist) - (-rDist) = 0 and that (rDist) - (rDist) = 0
+(-rDist) - (-rDist) + (rDist) - (rDist) = 0
+```
+```Java
+frDist = yDist - xDist  - rDist
+flDist = yDist + xDist  + rDist
+brDist = yDist + xDist  - rDist
+blDist = yDist - xDist  + rDist
+```
+
+
