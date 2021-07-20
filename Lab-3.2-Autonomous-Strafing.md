@@ -25,7 +25,7 @@ bl.setPower(yPow - xPow + rPow);
 **So when you think about it, the power components we supply should be proportional to the distances we move in each respective direction.** If our `xPow` is greater than our `yPow`, our robot's distances traveled in the x-direction should be greater than that of the y. If our `xPow` is equal to our `yPow`, we should be moving diagonally, and therefore our x and y distances traveled should be equal. What if we were to dissect these combinations of x, y, and r components to solve for our distances traveled in those respective directions. Well you guys already did this technically. In your `getPosition()` method, you dissected the combinations above to solve for the distance the robot moved in the y direction. Take a look:
 ```Java
 public double getPosition(){
-   return fr.getCurrentPosition() + fl.getCurrentPosition() + br.getCurrentPosition() + bl.getCurrentPosition()) / 4.0;
+   return (fr.getCurrentPosition() + fl.getCurrentPosition() + br.getCurrentPosition() + bl.getCurrentPosition()) / 4.0;
 }
 ```
 Let's substitute as a proof of concept. _(Note: This is just pseudocode)_
