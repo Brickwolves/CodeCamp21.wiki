@@ -50,22 +50,25 @@ __________________________
 ```
 Cool, right? Now let's solve for the robot's distance traveled in the x-direction. The final equation will look a lot like the way you solved for the y-distance. This is because we need to get the yDist and rDist values to cancel out! Let's bite this problem in pieces by first trying to cancel out the yDist components. If you want to pause and try some algebra for yourself, go for it!
 <br><br><br><br><br><br>
-Solution:
+Solution (Get ready for a whole buncha math):
 
-Well first off we know our yDist components need to cancel out. So we probably want to subtract them from each other.
+We want to solve for `xDist`, so we need to use some primetime algebra skills and eliminate our `yDist` and `rDist` values.
 ```Java
-// With our algebra skills we know yDist - yDist = 0
-// Since we have four motors, we just need to do this twice
-(yDist - yDist) + (yDist - yDist) = 0 // I put the parentheses to make things a little clearer
-```
+frDist = yDist - xDist  - rDist
+flDist = yDist + xDist  + rDist
+brDist = yDist + xDist  - rDist
+blDist = yDist - xDist  + rDist
 
-We also know we want our rDist components to cancel out. Remember when we solved for the yDist component? We just summed the motor distances together and the rDist components just canceled out. BUT, we just figured out that we needed to subtract and add our motor distances to cancel out the yDist components. 
-<br>
-So saying `rDist` + `-rDist` + `rDist` + `-rDist` won't work! How can we use subtraction to cancel out our rDist components?
-<br>
-_Hint: (-1) - (-1) = 0_
-<br><br><br><br><br><br>
-Solution:
+// Let's use these four equations and first solve for yDist:
+
+frDist = yDist - xDist - rDist      flDist = yDist + xDist + rDist      brDist = yDist + xDist - rDist      flDist = yDist - xDist + rDist
+               + xDist + rDist                     - xDist - rDist                     - xDist + rDist                     + xDist - rDist
+______________________________      ______________________________      ______________________________      ______________________________
+frDist + xDist + rDist = yDist      flDist - xDist - rDist = yDist      frDist - xDist + rDist = yDist      blDist + xDist - rDist = yDist
+
+
+
+```
 
 
 ```Java
