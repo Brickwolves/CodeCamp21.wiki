@@ -50,7 +50,7 @@ __________________________
 ```
 Cool, right? Now let's solve for the robot's distance traveled in the x-direction. The final equation will look a lot like the way you solved for the y-distance. This is because we need to get the yDist and rDist values to cancel out! Let's bite this problem in pieces by first trying to cancel out the yDist components. If you want to pause and try some algebra for yourself, go for it!
 <br><br><br><br><br><br>
-Solution (Get ready for a whole buncha math):
+### Solution (Get ready for a whole buncha math):
 
 We want to solve for `xDist`, so we need to use some primetime algebra skills and eliminate our `yDist` and `rDist` values.
 ```Java
@@ -64,9 +64,22 @@ blDist = yDist - xDist  + rDist
 frDist = yDist - xDist - rDist      flDist = yDist + xDist + rDist      brDist = yDist + xDist - rDist      flDist = yDist - xDist + rDist
                + xDist + rDist                     - xDist - rDist                     - xDist + rDist                     + xDist - rDist
 ______________________________      ______________________________      ______________________________      ______________________________
-frDist + xDist + rDist = yDist      flDist - xDist - rDist = yDist      frDist - xDist + rDist = yDist      blDist + xDist - rDist = yDist
+frDist + xDist + rDist = yDist      flDist - xDist - rDist = yDist      brDist - xDist + rDist = yDist      blDist + xDist - rDist = yDist
 
 
+// Now we can technically set all these equations equal to one another since yDist should be the same for all motors.
+// Let's do this in pairs. If we start to solve for rDist we'll get to a point where our resulting equations are equal to each other.
+// Note: A single slash "/" means divide and an asterisk "*" means to multiply
+
+frDist + xDist + rDist = flDist - xDist - rDist         brDist - xDist + rDist = blDist + xDist - rDist         
+-frDist - xDist                         + rDist         -brDist + xDist                         + rDist         
+_______________________________________________         _______________________________________________         
+(2 * rDist) = flDist - frDist - (2 * xDist)             (2 * rDist) = blDist - brDist + (2 * xDist)         
+
+// Finally we have boiled it down to two equations. Let's set these equal to each other, thus removing rDist,
+// and now let's solve for x!
+
+flDist - frDist - (2 * xDist) = blDist - brDist + (2 * xDist)
 
 ```
 
