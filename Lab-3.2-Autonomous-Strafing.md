@@ -146,11 +146,10 @@ double yDist = yPower * ticks;
 double hDist = hypnot(xDist, yDist);
 ```
 <br></br>
-As a reminder, our `strafe()` will only run once in our LinearOpMode once it is called. In order to move for an extended period of time, we should continuously set our power **while** we haven't reached our target distance specified by the parameter `ticks`. We should initialize some variables before our loop to track our `curXDist`, `curYDist`, and finally our `curHDist`. To start out let's set them to 0 like so:
+As a reminder, our `strafe()` will only run once in our LinearOpMode once it is called. In order to move for an extended period of time, we should continuously set our power **while** we haven't reached our target distance specified by the parameter `ticks`. We should initialize some variables before our loop to track our `curPos`, and finally our `curHDist`. To start out let's set our curPos to an empty Point and our curHDist to 0 like so:
 <br></br>
 ```Java
-double curXDist = 0;
-double curYDist = 0;
+Point curPos = new Point(0, 0);
 double curHDist = 0;
 ```
 <br></br>
@@ -171,8 +170,7 @@ public void strafe(double ticks, double strafeAngle){
     double hDist = hypnot(xDist, yDist);
     
     // Initialize our current position variables
-    double curXDist = 0;
-    double curYDist = 0;
+    Point curPos = new Point(0, 0);
     double curHDist = 0;
     
     // Haven't gotten here quite yet
@@ -188,7 +186,17 @@ Great, let's proceed to the while loop now. So instead of checking if we've reac
 * repeat while curHDist is less than `hDist`
   * update curXDist and curYDist with the `getPosition()` method
   * update curHDist with the hypotenuse of curXDist, and curYDist
-  * use the `setDrivePower()` method to set the `xPower` and `yPower` to our motors accordingly (I highly suggest setting a low power for testing)
+  * use the `setDrivePower()` method to set the `xPower` and `yPower` to our motors accordingly (I highly suggest setting a low power for testing, like 0.3)
+* set all the motors to 0 after the loop ends
+
+```Java
+while (curHDist < hDist){
+    curPos = getPosition();
+    curHDist = hypnot(curPos.x, curPos.y);
+    setDrivePower(yPower, xPower, 0, 0.3);
+}
+setAllPower(0);
+```
 
 
 
