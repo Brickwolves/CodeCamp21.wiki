@@ -198,7 +198,7 @@ while (curHDist < hDist){
 setAllPower(0);
 ```
 
-Let's put it all together!!!!
+Let's put it all together!!!! And let's add some telemetry for debugging.
 
 ```Java
 
@@ -224,6 +224,11 @@ public void strafe(double ticks, double strafeAngle){
         curPos = getPosition();
         curHDist = hypnot(curPos.x, curPos.y);
         setDrivePower(yPower, xPower, 0, 0.3);
+
+        // Log some data out for debugging
+        multTelemetry.addData("curPos", "(" + curPos.x + ", " + curPos.y + ")");
+        multTelemetry.addData("curHDist", curHDist);
+        multTelemetry.update();
     }
     setAllPower(0);
 }
