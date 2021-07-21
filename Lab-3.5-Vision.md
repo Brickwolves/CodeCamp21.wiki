@@ -11,15 +11,15 @@ Images are composed of pixels. Well what are pixels? You might know that when yo
 <img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/pixels.gif" width=600 height=500>
 <img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/smiley_grid.PNG" width=500 height=500>
 
-Images can be seen as a grid of pixels. Take a look at this black and white image above. When you zoom out it looks like a map. But when you zoom in you'll see differently shaded squares, (a.k.a. pixels). Well how do we tell the computer how dark or bright we should color a pixel? Well computers don't understand 'white', 'grey,' or 'black'. Instead they understand numbers! Conventionally with black and white images, we use any number from 0 -> 255 to designate how bright something is, where 0 is pure black, and 255 is pure white. It's important to note that grids aren't coordinate planes. A grid's first element of it's first row is at index (0, 0), whereas it's last element is at (rows - 1, columns - 1). (See how the first element of a grid isn't (1, 1); rather, it is (0, 0). Does this remind you of arrays? It should!)
+Images can be seen as a grid of pixels. Take a look at the map image above. When you zoom out it looks like a map. But when you zoom in you'll see differently shaded squares, (a.k.a. pixels). Well how do we tell the computer how dark or bright we should color a pixel? Well computers don't understand 'white', 'grey,' or 'black'. Instead they understand numbers! Conventionally with black and white images, we use any number from 0 -> 255 to designate how bright something is, where 0 is pure black, and 255 is pure white. It's important to note that grids aren't coordinate planes. A grid's first element of it's first row is at index (0, 0), whereas it's last element is at (rows - 1, columns - 1). (See how the first element of a grid isn't (1, 1); rather, it is (0, 0). Does this remind you of arrays? It should!)
 <br></br>**IMPORTANT:** While grid indexes may look like regular points on a coordinate plane, THEY ARE NOT! We are not supplying an (x, y) point. Instead we are supplying a (row, col), where rows increase downwards, and columns increase towards the right.
 <br></br>
 <br></br>
-**For example** what is the left image's pixel value at **indexes** (0, 0)? In other words what color is the pixel in the 1st row and 1st column.
+**For example** what is the map image's pixel value at **indexes** (0, 0)? In other words what color is the pixel in the 1st row and 1st column.
 <br></br> It's 170. If our color range is from 0 -> 255, where black is at 0, and white is at 255, then what kind of color will be displayed by 170?
 <br></br> Well the midway point between pure black and white is 127.5 (this is 255 divided by 2). 127.5 will display pure grey. Since 170 is a bit bigger than 127.5, our pixel will be a light grey. Take a look at the pixels above, does it check out? YES!
 <br></br><br></br>
-What will the color be of the left image's pixel at indexes (2, 4). In other words what color is the pixel in the 2nd row and the 5th column?
+What will the color be of the map image's pixel at indexes (2, 4). In other words what color is the pixel in the 2nd row and the 5th column?
 <br></br>
 It is black! We know this because the pixel value is 0. If you look at the pixelated image you can see we're correct!
 <br></br><br></br>
