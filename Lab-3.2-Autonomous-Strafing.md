@@ -198,6 +198,38 @@ while (curHDist < hDist){
 setAllPower(0);
 ```
 
+Let's put it all together!!!!
+
+```Java
+
+public void strafe(double ticks, double strafeAngle){
+
+    // Reset our encoders to 0
+    resetMotors();
+
+    // Calculate our x and y powers
+    double xPower = cos(strafeAngle, DEGREES);
+    double yPower = sin(strafeAngle, DEGREES);
+
+    // Calculate the distances we need to travel
+    double xDist = xPower * ticks;
+    double yDist = yPower * ticks;
+    double hDist = hypnot(xDist, yDist);
+    
+    // Initialize our current position variables
+    Point curPos = new Point(0, 0);
+    double curHDist = 0;
+    
+    while (curHDist < hDist){
+        curPos = getPosition();
+        curHDist = hypnot(curPos.x, curPos.y);
+        setDrivePower(yPower, xPower, 0, 0.3);
+    }
+    setAllPower(0);
+}
+
+```
+
 
 
 
