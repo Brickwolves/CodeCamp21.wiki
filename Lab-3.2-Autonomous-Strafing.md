@@ -138,12 +138,11 @@ double xPower = cos(strafeAngle, DEGREES);
 double yPower = sin(strafeAngle, DEGREES);
 ```
 <br></br>
-Next, we need to calculate the distances we will be traveling in the x and y-direction. We figured out before that our distances traveled are proportional to the powers we set. So we can just multiply our powers by the distance we need to travel, `ticks`, to find out how far we should go. We should store these values in new doubles called `xDist` and `yDist` respectively. We also want the hypotenuse, a.k.a. the total distance, we'll be traveling along our path. We can use the `hypnot()` method to do so:
+Next, we need to calculate the distances we will be traveling in the x and y-direction. We figured out before that our distances traveled are proportional to the powers we set. So we can just multiply our powers by the distance we need to travel, `ticks`, to find out how far we should go. We should store these values in new doubles called `xDist` and `yDist` respectively:
 <br></br>
 ```Java
 double xDist = xPower * ticks;
 double yDist = yPower * ticks;
-double hDist = hypnot(xDist, yDist);
 ```
 <br></br>
 As a reminder, our `strafe()` will only run once in our LinearOpMode once it is called. In order to move for an extended period of time, we should continuously set our power **while** we haven't reached our target distance specified by the parameter `ticks`. We should initialize some variables before our loop to track our `curPos`, and finally our `curHDist`. To start out let's set our curPos to an empty Point and our curHDist to 0 like so:
@@ -167,7 +166,6 @@ public void strafe(double ticks, double strafeAngle){
     // Calculate the distances we need to travel
     double xDist = xPower * ticks;
     double yDist = yPower * ticks;
-    double hDist = hypnot(xDist, yDist);
     
     // Initialize our current position variables
     Point curPos = new Point(0, 0);
@@ -181,16 +179,16 @@ public void strafe(double ticks, double strafeAngle){
 }
 ```
 
-Great, let's proceed to the while loop now. So instead of checking if we've reached our `yDist`, we now need to check if we've reached our **total** distance, a.k.a. `hDist`. Let's code our while loop as such:
+Great, let's proceed to the while loop now. So instead of checking if we've reached our `yDist`, we now need to check if we've reached our **total** distance, a.k.a. `ticks`. Let's code our while loop as such:
 <br></br>
-* repeat while curHDist is less than `hDist`
+* repeat while curHDist is less than `ticks`
   * update curXDist and curYDist with the `getPosition()` method
   * update curHDist with the hypotenuse of curXDist, and curYDist
   * use the `setDrivePower()` method to set the `xPower` and `yPower` to our motors accordingly (I highly suggest setting a low power for testing, like 0.3)
 * set all the motors to 0 after the loop ends
 
 ```Java
-while (curHDist < hDist){
+while (curHDist < ticks){
     curPos = getPosition();
     curHDist = hypnot(curPos.x, curPos.y);
     setDrivePower(yPower, xPower, 0, 0.3);
@@ -214,13 +212,12 @@ public void strafe(double ticks, double strafeAngle){
     // Calculate the distances we need to travel
     double xDist = xPower * ticks;
     double yDist = yPower * ticks;
-    double hDist = hypnot(xDist, yDist);
     
     // Initialize our current position variables
     Point curPos = new Point(0, 0);
     double curHDist = 0;
     
-    while (curHDist < hDist){
+    while (curHDist < ticks){
         curPos = getPosition();
         curHDist = hypnot(curPos.x, curPos.y);
         setDrivePower(yPower, xPower, 0, 0.3);
