@@ -48,7 +48,7 @@ __________________________
 // This all comes together in your getPosition() method as...
 (frDist + flDist + brDist + blDist) / 4.0;
 ```
-Cool, right? Now let's solve for the robot's distance traveled in the x-direction. The final equation will look a lot like the way you solved for the y-distance. This is because we need to get the yDist and rDist values to cancel out! Let's bite this problem in pieces by first trying to cancel out the yDist components. If you want to pause and try some algebra for yourself, go for it!
+Cool, right? Now let's solve for the robot's distance traveled in the x-direction. The final equation will look a lot like the way you solved for the y-distance. This is because we need to get the `yDist` and `rDist` values to cancel out! Let's bite this problem in pieces by first trying to cancel out the `yDist` components. If you want to pause and try some algebra for yourself, go for it!
 <br><br><br><br><br><br>
 ### Solution (Get ready for a whole buncha math):
 
@@ -59,40 +59,56 @@ flDist = yDist + xDist  + rDist
 brDist = yDist + xDist  - rDist
 blDist = yDist - xDist  + rDist
 
-// Let's use these four equations and first solve for yDist:
+// Let's use these four equations and first solve for `yDist`:
 
 frDist = yDist - xDist - rDist      flDist = yDist + xDist + rDist      brDist = yDist + xDist - rDist      flDist = yDist - xDist + rDist
                + xDist + rDist                     - xDist - rDist                     - xDist + rDist                     + xDist - rDist
 ______________________________      ______________________________      ______________________________      ______________________________
 frDist + xDist + rDist = yDist      flDist - xDist - rDist = yDist      brDist - xDist + rDist = yDist      blDist + xDist - rDist = yDist
+```
+Now we can technically set all these equations equal to one another since `yDist` should be the same for all motors.
+Let's do this in pairs. If we start to solve for `rDist` we'll get to a point where our resulting equations are equal to each other.
+<br>
+_Note: A single slash "/" means divide and an asterisk "*" means to multiply_
 
-
-// Now we can technically set all these equations equal to one another since yDist should be the same for all motors.
-// Let's do this in pairs. If we start to solve for rDist we'll get to a point where our resulting equations are equal to each other.
-// Note: A single slash "/" means divide and an asterisk "*" means to multiply
-
+```Java
 frDist + xDist + rDist = flDist - xDist - rDist         brDist - xDist + rDist = blDist + xDist - rDist         
 -frDist - xDist                         + rDist         -brDist + xDist                         + rDist         
 _______________________________________________         _______________________________________________         
 (2 * rDist) = flDist - frDist - (2 * xDist)             (2 * rDist) = blDist - brDist + (2 * xDist)         
 
-// Finally we have boiled it down to two equations. Let's set these equal to each other, thus removing rDist,
-// and now let's solve for x!
-
+```
+Finally, we have boiled it down to two equations. Let's set these equal to each other, to remove `rDist`. Then solve for x!
+```Java
 flDist - frDist - (2 * xDist) = blDist - brDist + (2 * xDist)
+                + (2 * xDist)   -blDist + brDist
+_____________________________________________________________
+flDist - frDist - blDist + brDist = 4 * xDist
 
+// Finally we can solve for xDist by dividing by 4 on each side
+(flDist - frDist - blDist + brDist) / 4 = xDist
 ```
 
+And voila this is our `xDist` equation. Ready for the `rDist` equation?
+Just joking. We tried that already, it doesn't have much practical use for autos so we won't use it.
+Let's update our Mecanum class's `getPosition()` method with the new `yDist` and `xDist` equations.
 
+### Updating `getPosition()`
+Our `getPosition()` method should do the following:
+* take no parameters
+* use the equations above to calculate and store the robot's y-distance traveled in a double called `yDist`
+* use the equations above to calculate and store the robot's x-distance traveled in a double called `xDist`
+* return a Point of `(xDist, yDist)` (use the org.opencv.core version)
+
+_Remember: Use the DcMotor's _`getCurrentPosition()`_ method to get a motor's current distance traveled._
+
+<br></br>
+It should look a little something like this:
 ```Java
-// With our algebra skills we know (-rDist) - (-rDist) = 0 and that (rDist) - (rDist) = 0
-(-rDist) - (-rDist) + (rDist) - (rDist) = 0
+public Point getPosition(){
+   double yDist = (fr.getCurrentPosition() + fl.getCurrentPosition() + br.getCurrentPosition() + bl.getCurrentPosition()) / 4.0;
+   double xDist = (fl.getCurrentPosition() - fr.getCurrentPosition() + br.getCurrentPosition() - bl.getCurrentPosition()) / 4.0;
+   return new Point(xDist, yDist);
+}
 ```
-```Java
-frDist = yDist - xDist  - rDist
-flDist = yDist + xDist  + rDist
-brDist = yDist + xDist  - rDist
-blDist = yDist - xDist  + rDist
-```
-
 
