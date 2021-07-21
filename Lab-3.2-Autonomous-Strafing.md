@@ -112,3 +112,12 @@ public Point getPosition(){
 }
 ```
 
+## Writing the Strafe Method
+Now it's important to remember we'll be using a **Linear OpMode**. If you navigate to your Lab3 folder and open up LinearTeleOp, you'll find it has three methods: `initialize()`, `BREAKPOINT()`, `runOpMode()`. Technically a LinearOpMode only has the `runOpMode()` method, but we added in the other two to help you out.
+<br></br>
+
+
+
+
+
+
