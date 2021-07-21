@@ -112,10 +112,77 @@ public Point getPosition(){
 }
 ```
 
-## Writing the Strafe Method
-Now it's important to remember we'll be using a **Linear OpMode**. If you navigate to your Lab3 folder and open up LinearTeleOp, you'll find it has three methods: `initialize()`, `BREAKPOINT()`, `runOpMode()`. Technically a LinearOpMode only has the `runOpMode()` method, but we added in the other two to help you out.
-<br></br>
+***
 
+## Writing the Strafe Method
+Now it's important to remember we'll be using a **Linear OpMode**. If you navigate to your Lab3 folder and open up LinearTeleOp, you'll find your autonomous code inside of the `runOpMode()` method. In the `runOpMode()` we make calls to the Mecanum's `strafe()` method which takes in a single parameter: `ticks` - the distance we should travel. However, we now want the ability to strafe in **ANY** direction. Let's go into our Mecanum class and add a new parameter to our strafe method.
+<br></br> 
+* Make a new parameter of type double, and let's call it `strafeAngle`
+
+<br></br>
+We need to be able to take use our `strafeAngle` to figure out how we should be moving in the x and y-direction relative to the robot. Well, we can use some handy dandy trigonometry to help us out.
+<br></br><br></br>
+![Unit Circle Strafing Diagram](https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/unitcircle_strafing.PNG)
+<br></br><br></br>
+Let's say we want our robot to strafe at 45 degrees. Ideally, that means our robot should be moving equally fast in the x and y-direction. Therefore our x and y powers supplied to the `setDrivePower()` should be the same. _(Note: Unfortunately the robot strafes slower than it drives forward and reverses which causes issues. We'll be tackling a fix for that later. Just ignore it for now.)_ Using your knowledge of trig so far, how can we get the x and y components above using just an angle?
+<br></br>
+<br></br>
+We can use the `sin()` and `cos()` functions! Going back to our example of 45 degrees, we want two doubles, a `xPower`, and a `yPower`, to be equal. Our trig functions take two parameters:
+* a double called value - the value to be input into the trig function
+* an enum of either `DEGREES`, or `RADIANS`
+_(Note: An enum is a special 'class' that represents a group of **constants**. We often use them as **keywords** to provide a little bit more intuitive sense to our code. You've actually already used enums when you set the direction of a DcMotor!)_
+We can use the following syntax to calculate our x and y powers.
+<br></br>
+```Java
+double xPower = cos(strafeAngle, DEGREES);
+double yPower = sin(strafeAngle, DEGREES);
+```
+<br></br>
+Next, we need to calculate the distances we will be traveling in the x and y-direction. We figured out before that our distances traveled are proportional to the powers we set. So we can just multiply our powers by the distance we need to travel, `ticks`, to find out how far we should go. We should store these values in new doubles called `xDist` and `yDist` respectively. We also want the hypotenuse, a.k.a. the total distance, we'll be traveling along our path. We can use the `hypnot()` method to do so:
+<br></br>
+```Java
+double xDist = xPower * ticks;
+double yDist = yPower * ticks;
+double hDist = hypnot(xDist, yDist);
+```
+<br></br>
+As a reminder, our `strafe()` will only run once in our LinearOpMode once it is called. In order to move for an extended period of time, we should continuously set our power **while** we haven't reached our target distance specified by the parameter `ticks`. We should initialize some variables before our loop to track our `curXDist`, `curYDist`, and finally our `curHDist`. To start out let's set them to 0 like so:
+<br></br>
+```Java
+double curXDist = 0;
+double curYDist = 0;
+double curHDist = 0;
+```
+<br></br>
+Awesome. Here's an example of what your code might look like now:
+```Java
+public void strafe(double ticks, double strafeAngle){
+
+    // Reset our encoders to 0
+    resetMotors();
+
+    // Calculate our x and y powers
+    double xPower = cos(strafeAngle, DEGREES);
+    double yPower = sin(strafeAngle, DEGREES);
+
+    // Calculate the distances we need to travel
+    double xDist = xPower * ticks;
+    double yDist = yPower * ticks;
+    double hDist = hypnot(xDist, yDist);
+    
+    // Initialize our current position variables
+    double curXDist = 0;
+    double curYDist = 0;
+    double curHDist = 0;
+    
+    // Haven't gotten here quite yet
+    while (.....){
+        // Do a bunch of stuff
+    }
+    setAllPower(0);
+}
+
+```
 
 
 
