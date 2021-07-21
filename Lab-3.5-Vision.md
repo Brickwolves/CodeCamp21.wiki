@@ -46,7 +46,7 @@ public class DetectionPipeline extends OpenCvPipeline {
     }
 }
 ```
-Like any class, we define our class name, and then within the body of the class we can include methods. Our class is called "DetectionPipeline," and, interestingly, it is a child of the `OpenCVPipeline` class. _If you would like you can take a look at the OpenCVPipeline class by doing the following: _
+Like any class, we define our class name, and then within the body of the class we can include methods. Our class is called "DetectionPipeline," and, interestingly, it is a child of the `OpenCVPipeline` class. _If you would like you can take a look at the OpenCVPipeline class by doing the following:_
 <br></br>
 Right Click where it says "OpenCVPipeline" on line 6 > Hover over "Go To" > Click "Declarations or Usages."
 
