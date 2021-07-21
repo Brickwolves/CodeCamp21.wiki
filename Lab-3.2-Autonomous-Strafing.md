@@ -181,9 +181,14 @@ public void strafe(double ticks, double strafeAngle){
     }
     setAllPower(0);
 }
-
 ```
 
+Great, let's proceed to the while loop now. So instead of checking if we've reached our `yDist`, we now need to check if we've reached our **total** distance, a.k.a. `hDist`. Let's code our while loop as such:
+<br></br>
+* repeat while curHDist is less than `hDist`
+  * update curXDist and curYDist with the `getPosition()` method
+  * update curHDist with the hypotenuse of curXDist, and curYDist
+  * use the `setDrivePower()` method to set the `xPower` and `yPower` to our motors accordingly (I highly suggest setting a low power for testing)
 
 
 
