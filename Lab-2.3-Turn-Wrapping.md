@@ -74,23 +74,23 @@ Congratulations! We now have a `closestAngle` method. If we pass in `0` as our `
 Let's go into our Tele-Op now, and add some functionality to make the robot turn to those directions. We'll be getting rid of the temporary code we wrote for PID that turns 90 degrees to the side of the robot, and make our robot actually turn to exactly 90 degrees! Once we've deleted the `if` statement that sets our `setPoint` to `+= 90`, we can add another statement to set our setpoint. This will check if the correct D-pad button has been tapped, then sets `setPoint` to the result of a call to closestAngle using the correct angle and our `IMU.getAngle()` method that returns our current angle:
 ```Java
         //sets setPoint to be the closest coterminal angle of 0
-        if(Controller1.up.isTapped()){
-            setPoint = MathUtils.closestAngle(0, IMU.getAngle());
+        if(controller1.up.isTapped()){
+            setPoint = MathUtils.closestAngle(0, robot.imu.getAngle());
         }
 ```
 Now, we'll fill in these statements for the rest of our controller:
 ```Java
-        if(Controller1.up.isTapped()){
-            setPoint = MathUtils.closestAngle(0, IMU.getAngle());
+        if(controller1.up.isTapped()){
+            setPoint = MathUtils.closestAngle(0, robot.imu.getAngle());
         }
-        if(Controller1.right.isTapped()){
-            setPoint = MathUtils.closestAngle(90, IMU.getAngle());
+        if(controller1.right.isTapped()){
+            setPoint = MathUtils.closestAngle(90, robot.imu.getAngle());
         }
-        if(Controller1.down.isTapped()){
-            setPoint = MathUtils.closestAngle(180, IMU.getAngle());
+        if(controller1.down.isTapped()){
+            setPoint = MathUtils.closestAngle(180, robot.imu.getAngle());
         }
-        if(Controller1.left.isTapped()){
-            setPoint = MathUtils.closestAngle(90, IMU.getAngle());
+        if(controller1.left.isTapped()){
+            setPoint = MathUtils.closestAngle(90, robot.imu.getAngle());
         }
 ```
 Now, when we press D-pad buttons, our robot should automatically turn to the correct angle, without turning around multiple times.
