@@ -154,7 +154,7 @@ double curHDist = 0;
 <br></br>
 Awesome. Here's an example of what your code might look like now:
 ```Java
-public void strafe(double ticks, double strafeAngle){
+public void strafe(double ticks, double targetAngle, double strafeAngle){
 
     // Reset our encoders to 0
     resetMotors();
@@ -200,7 +200,7 @@ Let's put it all together!!!! And let's add some telemetry for debugging.
 
 ```Java
 
-public void strafe(double ticks, double strafeAngle){
+public void strafe(double ticks, double targetAngle, double strafeAngle){
 
     // Reset our encoders to 0
     resetMotors();
