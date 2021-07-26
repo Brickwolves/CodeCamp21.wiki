@@ -233,7 +233,7 @@ public void strafe(double ticks, double targetAngle, double strafeAngle){
 ```
 <br></br>
 One final thing... we want to be able to strafe at an angle relative to the field regardless of where we're facing.
-Let's shift the powers every loop just like we do with the TeleOp. The issue is our positions will also be shifted. Let's unshift them with the following:
+Let's shift the powers every loop just like we do with the TeleOp. The issue is our positions will also be shifted. Let's unshift them with the following (We can put this method in our MathUtils class):
 
 ```Java
     public static Point unShift(Point sp, double shiftAngle){
