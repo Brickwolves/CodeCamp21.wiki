@@ -50,4 +50,4 @@ Like any class, we define our class name, and then within the body of the class 
 <br></br>
 Right Click where it says "OpenCVPipeline" on line 6 > Hover over "Go To" > Click "Declarations or Usages."
 
-You're probably wondering _what is an `OpenCVPipeline`?_ Well when you create a camera, we get a stream of images. OpenCV saves each image into what's called a `Mat`. A `Mat` is short for matrix which is basically a mathematical term for a grid.
+You're probably wondering _what is an `OpenCVPipeline`?_ Well when you create a camera, we get a stream of images. OpenCV saves each image into what's called a `Mat`. A `Mat` is short for matrix which is basically a mathematical term for a grid. Upon initialization, a camera receives `Mat`, frame by frame. We can basically **set** the camera to have an `OpenCVPipeline` for the frames to get routed through. and these get processed with our `OpenCVPipeline`. Every `OpenCVPipeline` **MUST** have a 
