@@ -231,6 +231,66 @@ public void strafe(double ticks, double targetAngle, double strafeAngle){
 }
 
 ```
+<br></br>
+One final thing... we want to be able to strafe at an angle relative to the field regardless of where we're facing.
+Let's shift the powers every loop just like we do with the TeleOp. The issue is our positions will also be shifted. Let's unshift them with the following:
+
+```Java
+    public static Point unShift(Point sp, double shiftAngle){
+        double r = toRadians(shiftAngle);
+        double x = sp.x * Math.sin(r) + sp.y * Math.cos(r);
+        double y = sp.x * Math.cos(r) - sp.y * Math.sin(r);
+        return new Point(x, y);
+    }
+```
+
+Our strafe method will look like this now:
+```Java
+
+public void strafe(double ticks, double targetAngle, double strafeAngle){
+
+    // Reset our encoders to 0
+    resetMotors();
+
+    targetAngle = closestAngle(targetAngle, imu.getAngle());
+
+    // Calculate our x and y powers
+    double xPower = cos(strafeAngle, DEGREES);
+    double yPower = sin(strafeAngle, DEGREES);
+
+    // Calculate the distances we need to travel
+    double xDist = xPower * ticks;
+    double yDist = yPower * ticks;
+    
+    // Initialize our current position variables
+    Point curPos = new Point(0, 0);
+    double curHDist = 0;
+    
+    while (curHDist < ticks){
+        curPos = getPosition();
+        curHDist = hypnot(curPos.x, curPos.y);
+
+        Point shiftedPowers = shift(new Point(xPower, yPower), imu.getAngle());
+        setDrivePower(shiftedPowers.y, shiftedPowers.x, pid.update(imu.getAngle() - targetAngle), 0.3);
+
+        // Log some data out for debugging
+        multTelemetry.addData("curPos", "(" + curPos.x + ", " + curPos.y + ")");
+        multTelemetry.addData("curHDist", curHDist);
+        multTelemetry.update();
+    }
+    setAllPower(0);
+}
+```
+
+Let's also update our getPosition() method with our unShift() function:
+```Java
+public Point getPosition(){
+   double yDist = (fr.getCurrentPosition() + fl.getCurrentPosition() + br.getCurrentPosition() + bl.getCurrentPosition()) / 4.0;
+   double xDist = (fl.getCurrentPosition() - fr.getCurrentPosition() + br.getCurrentPosition() - bl.getCurrentPosition()) / 4.0;
+   Point unShiftedDistances = unShift(new Point(xDist, yDist), imu.getAngle());
+   return unShiftedDistances;
+}
+```
 
 
 
