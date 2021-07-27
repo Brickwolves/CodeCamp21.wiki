@@ -6,7 +6,7 @@ You can strafe, you can turn, you can move a servo! But you can't do them at the
 We can create two different strafe methods. One that strafes while setting the bulldozer to UP, and another that strafes while setting the bulldozer to DOWN. We can call them `strafeBullDozerUp()` and `strafeBullDozerDown()`. But say you have multiple pieces of hardware that you want to control while strafing. For example, let's say we have an arm and a claw. Okay, well we can create new strafe methods for setting the claw and arm to their respective positions. We'll call them `strafeArmUpClawOpen()`, `strafeArmUpClawClose()`, `strafeArmDownClawOpen()`... oh wait a sec. We now have 6 different methods... Making new methods is not feasible whatsoever. We want to have a single strafe method, that executes a customizable task when it runs. Well, meet Java Interfaces. (Don't worry, this detour will be totally worth it)
 
 ## Interfaces
-**A Java interface is basically an outline for a class.** For example, if a car company is designing their cars, they know automatically every car needs to drive. They can create an interface, that outlines what methods every `Vehicle` needs to be able to do. They have a blueprint for their blueprints basically. So let's go to IntelliJ and make our new project called CarDealership. In the src folder, we can add a new file called an "Interface" and we'll name it `Vehicle`. Since we know every Vehicle needs to drive, let's create our outline.
+**A Java interface is a special type of class, that acts as basically an outline for another class.** For example, if a car company is designing their cars, they know automatically every car needs to drive. They can create an interface, that outlines what methods every `Vehicle` needs to be able to do. They have a blueprint for their blueprints basically. So let's go to IntelliJ and make our new project called CarDealership. In the src folder, we can add a new file called an "Interface" and we'll name it `Vehicle`. Since we know every Vehicle needs to drive, let's create our outline.
 
 ```Java
 // An Interface is an outline for a class
@@ -107,8 +107,7 @@ for (Vehicle vehicle : vehicles){
 ```
 The above prints out:
 <br></br>
-`
-"My buggie drove 10 miles!"`
+`"My buggie drove 10 miles!"`
 <br></br>
 `"My truck drove 10 miles!"`
 
@@ -117,7 +116,7 @@ Why don't we get some more practice with this. Let's create a static method abov
 ```Java
 
 public static void moveCar(Vehicle vehicle){
-    vehicle.drive(-10, 10);
+    vehicle.drive(10, 10);
 }
 
 public static void main(String args[]){
@@ -130,5 +129,28 @@ Let's do that after our enhanced for-loop.
 moveCar(myBuggie);
 moveCar(myTruck);
 ```
+What does these method calls do?
+They print out:
+<br></br>
+`"My buggie drove 10 miles!"`
+<br></br>
+`"My truck drove 10 miles!"`
+
+Great! We're abstracting away from the Car Dealership now, but this is a very important part. We don't have to use a file to create a new **implementation** of the `Vehicle` interfaces; rather, we can make a new implementation right in the `main()` method like this:
+```Java
+Vehicle mySportsCar = new Vehicle() {
+    @Override
+    public void drive(double miles, double mpg) {
+          System.out.println("My sports car drove " + miles + " miles!");    
+    }
+};
+```
+OK, what's going on here? We declared a variable named `mySportsCar` of type `Vehicle`. Then we instantiated it with a new vehicle. BUT, because `Vehicle` is just an outline for a class, we have to implement it during instantiation. What do you think will happen if we call `moveCar()` on `mySportsCar`? (Remember, the `moveCar` method calls the vehicle's `drive()` method.) Let's try it:
+```Java
+moveCar(mySportsCar);
+```
+This prints out:
+`"My sports car drove 10 miles!"`
 
 
+## 
