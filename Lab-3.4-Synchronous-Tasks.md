@@ -152,5 +152,7 @@ moveCar(mySportsCar);
 This prints out:
 `"My sports car drove 10 miles!"`
 
+You're probably wondering, why are we learning this? So here comes the cool part.
 
-## 
+## Updating the Strafe Method
+We want each strafe to execute a custom task. Please check out your Task.java file in your Utilities folder on Android Studio.
