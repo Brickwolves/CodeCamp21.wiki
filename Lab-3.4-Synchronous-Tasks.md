@@ -85,4 +85,50 @@ myBuggie.drive(30, 30);
 What's important to note is that the `myBuggie` variable is both a `Buggie` AND a `Vehicle`. The same goes for the `myTruck` variable. It is both of type `Truck` and it is of type `Vehicle`. However, you'll see when you run your code that the `myBuggie.drive()` method prints something different than the `myTruck.drive()` method. They both follow the outline that the `Vehicle` interface gives by **implementing** the `drive()` method. It's just that they implement them differently.
 <br></br>
 <br></br>
-Since `myBuggie`, and `myTruck` are both of type `Vehicle`, 
+Why don't we make a list of all the vehicles we have in store. Since `myBuggie`, and `myTruck` are both of type `Vehicle`, we can make a new ArrayList that contain elements of type `Vehicle`. Then let's add `myBuggie` and `myTruck` to the list.
+<br></br>
+_Note: You can import the ArrayList using [Option + Enter (for mac)] or [Alt + Enter (for Windows)]_
+```Java
+ArrayList<Vehicle> vehicles = new ArrayList<>();
+vehicles.add(myBuggie);
+vehicles.add(myTruck);
+```
+Why don't show off what our cars can do by making each one drive. Let's use an enhanced for-loop to do so. Can you predict what will happen when we call the `drive()` method for each vehicle?
+```Java
+ArrayList<Vehicle> vehicles = new ArrayList<>();
+vehicles.add(myBuggie);
+vehicles.add(myTruck);
+
+// Doesn't matter if it's a Truck or Buggie, we can call the drive method anyway
+// because the Vehicle outline tells us EVERY vehicle has a drive method
+for (Vehicle vehicle : vehicles){
+    vehicle.drive(10, 20);
+}
+```
+The above prints out:
+<br></br>
+`
+"My buggie drove 10 miles!"`
+<br></br>
+`"My truck drove 10 miles!"`
+
+WOW. Okay we had two vehicles, one was a buggie, and one was a truck, but we generalized them to vehicles. Despite their being vehicles, their `drive()` methods had DIFFERENT BEHAVIORS!!
+Why don't we get some more practice with this. Let's create a static method above our `main()` method called `moveCar()`. It takes in a parameter of type `Vehicle` and calls the vehicle's `drive()` method. (We know this works because the `Vehicle` outlines that EVERY implementation has a `drive()` method.
+```Java
+
+public static void moveCar(Vehicle vehicle){
+    vehicle.drive(-10, 10);
+}
+
+public static void main(String args[]){
+   ...
+```
+
+We can call our `moveCar()` method now on the `myBuggie` and the `myTruck` variables because **they both are implementations of the `Vehicle` interface**
+Let's do that after our enhanced for-loop.
+```Java
+moveCar(myBuggie);
+moveCar(myTruck);
+```
+
+
