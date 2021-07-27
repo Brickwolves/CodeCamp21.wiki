@@ -42,7 +42,7 @@ public class Truck implements Vehicle {
         System.out.println("My truck drove " + miles + " miles!");
     }
 
-    public void loadTrukBed(){
+    public void loadTrukBed(int num_items){
         // do stuff
     }
 }
@@ -65,14 +65,24 @@ public class Buggie implements Vehicle {
         System.out.println("My buggie drove " + miles + " miles!");
     }
 
-    public void loadTrunk(){
+    public void loadTrunk(int num_items){
         // do stuff
     }
 }
 ```
 
-Go to your Main.java file now and let's create some new cars! As usual, we can call our methods
+Go to your Main.java file now and let's create some new cars! As usual, we can call our methods as well:
 ```Java
-Truck truck = new Truck();
-Buggie buggie = new Buggie();
+Truck myTruck = new Truck();
+Buggie myBuggie = new Buggie();
+
+myTruck.loadTruckBed(5);
+myTruck.drive(10, 10);
+
+myBuggie.loadTrunk(2);
+myBuggie.drive(30, 30);
 ```
+What's important to note is that the `myBuggie` variable is both a `Buggie` AND a `Vehicle`. The same goes for the `myTruck` variable. It is both of type `Truck` and it is of type `Vehicle`. However, you'll see when you run your code that the `myBuggie.drive()` method prints something different than the `myTruck.drive()` method. They both follow the outline that the `Vehicle` interface gives by **implementing** the `drive()` method. It's just that they implement them differently.
+<br></br>
+<br></br>
+Since `myBuggie`, and `myTruck` are both of type `Vehicle`, 
