@@ -23,6 +23,10 @@ What will the color be of the map image's pixel at indexes (2, 4). In other word
 <br></br>
 It is black! We know this because the pixel value is 0. If you look at the pixelated image you can see we're correct!
 <br></br><br></br>
+Now images can also be interpreted as coordinate grids as well. You can reference pixels like (x, y) points. It's important to note however that the y-coordinate still increases DOWNWARD. The index system (x, y) is interchangeable with (col, row). What will the color be of the 1st image's pixel at COORDINATES (2, 4). In other words what color is the pixel in the 2nd column and the 5th row?
+<br></br>
+It is a darker grey! We know this because the pixel value is 119, which is a little bit less than pure grey. If you look at the pixelated image you can see we're correct!
+<br></br><br></br>
 Let's hop into Android Studio now and see how OpenCV implements images.
 
 
@@ -50,8 +54,17 @@ Like any class, we define our class name, and then within the body of the class 
 <br></br>
 Right Click where it says "OpenCVPipeline" on line 6 > Hover over "Go To" > Click "Declarations or Usages."
 
-You're probably wondering _what is an `OpenCVPipeline`?_ Well when you create a camera, we get a stream of images. OpenCV saves each image into what's called a `Mat`. A `Mat` is short for matrix which is basically a mathematical term for a grid. Upon initialization, a camera receives `Mat`, frame by frame. We can basically **set** the camera to have an `OpenCVPipeline` for the frames to get routed through. and these get processed with our `OpenCVPipeline`. Every `OpenCVPipeline` **MUST** have a 
+You're probably wondering _what is an `OpenCVPipeline`?_ Well when you create a camera, we get a stream of images. OpenCV saves each image into what's called a `Mat`. A `Mat` is short for matrix which is basically a mathematical term for a grid. Upon initialization, a camera receives `Mat`, frame by frame. We can basically **set** the camera to have an `OpenCVPipeline` for the frames to get routed through. Our frames would then get processed with our `OpenCVPipeline`. Every `OpenCVPipeline` **MUST** have a `processFrame()` method otherwise you'd get a lot of problems. What's the parameter of `processFrame()`? What's the return-type of the `processFrame()` method? Does this make sense? Totally! An image gets routed through our pipeline as a parameter of type `Mat`, then we can modify it etc, and then return another image of type `Mat` that will be displayed to the phone. Currently, it just returns `null` which means "nothing". We want to be able to see our camera feed, so let's just return the image that was inputted into the pipeline.
+```Java
+public class DetectionPipeline extends OpenCvPipeline {
+    @Override
+    public Mat processFrame(Mat input) {
 
+        return input;
+    }
+}
+```
+Awesome. We now have a functional pipeline. Now we need to initialize our camera. I created a wrapper-class for you to use since a lot of the configuration is boilerplate code. Read over the `Camera` and figure out what it needs. Then read through the comments to get a rough idea of how the camera configuration works.
 
 ```Java
 public class Camera {
@@ -72,3 +85,42 @@ public class Camera {
     }
 }
 ```
+Our `Camera` class constructor takes two parameters, a `String id`, and an `OpenCvPipeline`. But what is the `id`? If you check your phone configuration, you'll see a webcam pop up with a "Device Name". Currently, it should be set to "Camera". You could technically change it in the config but let's keep things simple for now. It works just the same as all the DcMotors and Servos that we've initialized. Seems simple enough. Let's go into our Mecanum class and declare and initialize a new `Camera`.
+<br></br>
+_Note: Your Mecanum code will look different than mine because we're all at different stages in writing our class. This is just an example._
+
+```Java
+public class Mecanum {
+
+   // Camera declaration and pipeline initialization
+   public Camera cam;
+   private VisionPipeline visionPipeline = new VisionPipeline();
+   ...
+```
+
+Let's modify our `initRobot()` method to initialize our `Camera` attribute.
+
+```Java
+   public void initRobot() {
+      
+      // Initialize hardware
+      initMotors();
+      imu      = new IMU("imu");
+      cam      = new Camera("Camera", visionPipeline);
+
+      multTelemetry.addData("Status", "Initialized");
+      multTelemetry.update();
+   }
+
+```
+
+Ready? Let's upload to the robot now and follow the instructions to see your camera stream.
+* Go into OpModes with a Mecanum object initialized (for example your LinearAuto)
+* Press INIT
+* Tap the three dots in the upper right corner of your phone
+* In the panel, select "Camera Stream"
+* Tap the image display to see the image change (it's not a continuous camera feed)
+* If you wish to quit the camera stream, press the three dots and select "Camera Stream" again.
+
+<br></br>
+**Note: You cannot see your camera stream AFTER you press play.**
