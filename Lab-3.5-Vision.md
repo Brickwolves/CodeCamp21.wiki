@@ -27,6 +27,31 @@ Now images can also be interpreted as coordinate grids as well. You can referenc
 <br></br>
 It is a darker grey! We know this because the pixel value is 119, which is a little bit less than pure grey. If you look at the pixelated image you can see we're correct!
 <br></br><br></br>
+## Colored Images
+<img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/rgb_pixels.jpg" width=700 height=500></img>
+<br></br>
+Colored images work a bit differently than black and white. Instead of each pixel having a single brightness value, each pixel in a colored image has three values, each ranging from 0-255. For example, the most common **COLOR SPACE** used for your phones, TVs, laptops, etc, is called RGB. This is short for RED, GREEN, BLUE. If you've ever looked really closely at a television screen, you'll begin to see little bands of red, green, and blue, that compose your favorite scenes of Avengers Endgame and Star Wars. (What else would you watch?) Nevertheless, here is a geometric design of the RGB colorspace that someone made:
+
+<img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/rgb_cube.png" width=700 height=500></img>
+<br></br>
+Say you wanted to make the color red? The RGB value for pure red is: (255, 0, 0).
+Say you wanted to make the color green? The RGB value for pure green is: (0, 255, 0).
+Say you wanted to make the color blue? The RGB value for pure blue is: (0, 0, 255).
+
+What if you wanted to make purple? Take a shot at writing the RGB value for purple!
+Check if you're answer is close over here: 
+<br></br>
+[RGB Color Picker](https://www.google.com/search?q=rgb+color+picker&oq=rgb+color+picker&aqs=chrome..69i57j35i39l2j0i67i433j0i433j0i67l2j69i60.3514j0j7&sourceid=chrome&ie=UTF-8)
+<br></br>
+<br></br>
+There are a lot more ways to represent images. In fact there are other color spaces called HSV, or YCrCb that account for different factors in each pixel such as brightness and intensity. But we won't get to those now. You can read up more on them here: 
+<br></br>
+* [YCrCb](https://en.wikipedia.org/wiki/YCbCr)
+* [HSV](https://en.wikipedia.org/wiki/HSL_and_HSV)
+* [Color Spaces & Uses](https://en.wikipedia.org/wiki/List_of_color_spaces_and_their_uses)
+
+
+
 Let's hop into Android Studio now and see how OpenCV implements images.
 
 
@@ -64,7 +89,7 @@ public class DetectionPipeline extends OpenCvPipeline {
     }
 }
 ```
-Awesome. We now have a functional pipeline. Now we need to initialize our camera. I created a wrapper-class for you to use since a lot of the configuration is boilerplate code. Read over the `Camera` and figure out what it needs. Then read through the comments to get a rough idea of how the camera configuration works.
+Awesome. We now have a functional pipeline. Now we need to initialize our camera. I created a wrapper-class for you to use since a lot of the configuration is boilerplate code. Read over the `Camera` class and figure out what the constructor needs. Then read through the comments to get a rough idea of how the camera configuration works.
 
 ```Java
 public class Camera {
