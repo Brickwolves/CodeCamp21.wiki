@@ -200,6 +200,37 @@ for (int cnt_index=0; cnt_index < contours.size(); cnt_index++){
 ## Bounding Rects
 Contours are pretty amazing aren't they? The issue is they're pretty complex to break down if, say, we wanted to find the center of our largest contour. Let's simplify the task greatly by generating bounding rectangles for each contour.
 
+The `boundingRect()` method takes in a MatOfPoint as a parameter (so our contour) and returns a Rect. Let's iterate through our contour list to generate a List of Rects. We can then draw these rectangles onto our output using `rectangle()` method.
+
+```Java
+// Make sure you initialize a List<MatOfPoint> contours = new ArrayList<>(); in your DetectionPipeline attributes
+// Make sure you initialize a Mat hierarchy = new Mat(); in your Detection Pipeline attributes
+// Make sure you have a Scalar variable called green
+
+// Make contours a clean array list so that findContours() can populate it properly
+contours = new ArrayList<>();
+
+// If you don't know what RETR_TREE, or CHAIN_APPROX_SIMPLE does, please read back through the articles I listed.
+findContours(modifiedBlue, contours, hierarchy, RETR_TREE, CHAIN_APPROX_SIMPLE);
+
+List<Rect> rects = new ArrayList<>();
+
+// Iterate through list and draw each contour onto our display image, also create bounding rects
+for (int cnt_index=0; cnt_index < contours.size(); cnt_index++){
+    // Draw the contour
+    drawContours(output, contours, cnt_index, green, 2);
+
+    // Adding bounding rect to rects
+    Rect rect = boundingRect(contours.get(cnt_index));
+    rects.append(rect);
+
+    // Draw bounding rect onto output
+    rectangle(output, rect, blue, 2);
+}
+
+//
+
+```
 
 
 ## VisionUtils
