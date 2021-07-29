@@ -213,7 +213,7 @@ contours = new ArrayList<>();
 // If you don't know what RETR_TREE, or CHAIN_APPROX_SIMPLE does, please read back through the articles I listed.
 findContours(modifiedBlue, contours, hierarchy, RETR_TREE, CHAIN_APPROX_SIMPLE);
 
-List<Rect> rects = new ArrayList<>();
+ArrayList<Rect> rects = new ArrayList<>();
 
 // Iterate through list and draw each contour onto our display image, also create bounding rects
 for (int cnt_index=0; cnt_index < contours.size(); cnt_index++){
