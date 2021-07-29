@@ -49,6 +49,8 @@ There are a lot more ways to represent images. In fact there are other color spa
 * [HSV](https://en.wikipedia.org/wiki/HSL_and_HSV)
 * [Color Spaces & Uses](https://en.wikipedia.org/wiki/List_of_color_spaces_and_their_uses)
 
+And if you're curious as to why each color only ranges from 0-255, see [here](https://stackoverflow.com/questions/20486700/why-do-we-always-divide-rgb-values-by-255)
+
 
 
 Let's hop into Android Studio now and see how OpenCV implements images.
@@ -149,13 +151,23 @@ Ready? Let's upload to the robot now and follow the instructions to see your cam
 <br></br>
 **Note: You cannot see your camera stream AFTER you press play.**
 
-## Object Detection
+## Otsu Thresholding
 
 We will be learning to complete object detection using colors! In Ultimate Goal, it's extremely important to be able to target the blue goal as it allowed auto-aiming. Additionally, one could use ring detection in order to be able to automate ring retrieval. The advantages and possibilities of vision code are limitless. We'll be learning a computer vision technique called Otsu-Thresholding.
 <br></br>
 <img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/osu-thresholded.png" width=1000, height=500></img>
 <br></br>
-Otsu-thresholding is a technique by which we check whether each pixel in an image is within a specified color range. Say we have these coins up above. We know these coins are extremely similar in color. It looks like they all are silverish grey, meaning they should all have a similar RGB value. What if we made a lower RGB threshold, and an upper RGB threshold specifying our color bounds. In other words, we only want pixels that lie within that RGB range. Well RGB entails three values, how does that work? Say our coins are of color (75, 75, 75). I'm going to take a guess and say that we should make our lower and upper bounds (60, 60, 60), and (95, 95, 95) respectively. Okay now that we have our thresholds, let's go through every pixel, and make sure each channel (R, G, and B) fits within this threshold. If it doesn't, let's make the pixel black. If it does, let's make the pixel white. By the end of our thresholding, we will receive a black and white image just like the second image above, outlining each coin.
+Otsu-thresholding is a technique by which we check whether each pixel in an image is within a specified color range. Say we have these coins up above. We know these coins are extremely similar in color. It looks like they all are silverish grey, meaning they should all have a similar RGB value. What if we made a lower RGB threshold, and an upper RGB threshold specifying our color bounds. In other words, we only want pixels that lie within that RGB range. Well RGB entails three values, how does that work? Say our coins are of color (75, 75, 75). I'm going to take a guess and say that we should make our lower and upper bounds (60, 60, 60), and (95, 95, 95) respectively. Okay now that we have our thresholds, let's go through every pixel, and make sure each channel (R, G, and B) fits within this threshold. If it doesn't, let's make the pixel black. If it does, let's make the pixel white. By the end of our thresholding, we will receive a black and white image just like the second image above, outlining each coin. I cannot understate the importance of being able to finely tune your threshold values. You'll notice different color spaces like HSV or YCrCb, are more complex than a simple RGB scheme, but they will certainly make your life a lot easier when tuning for specific colors like blue or red. For example, instead of tuning for red, green, and blue, you could tune for a specific hue, how intense that color is, and then finally your margin for darkness or brightness. Being able to eliminate noise and boil your image down to your target is EXTREMELY IMPORTANT! There are lots and lots of techniques for thresholding which I will list down below. Please check these out on docs.opencv.org if you wish to finely tune your vision code!
+* [Gaussian Blur](https://en.wikipedia.org/wiki/Gaussian_blur#:~:text=In%20image%20processing%2C%20a%20Gaussian,image%20noise%20and%20reduce%20detail.): Blurs the image and eliminates noise
+* [Erosion & Dilation](https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html)
+* [Converting Images to other Color Spaces](https://www.geeksforgeeks.org/java-converting-image-grayscale-using-cvtcolor/) Conversion codes [here](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html)
+<br></br>
+<br></br>
+```Java
+// 
+```
+## Contours
+Okay, onto the very cool part now. You've probably been wondering how to retrieve an object from your thresholded image.
 
 ```Java
 
