@@ -196,9 +196,14 @@ for (int cnt_index=0; cnt_index < contours.size(); cnt_index++){
 
 ```
 
+
+## Bounding Rects
+Contours are pretty amazing aren't they? The issue is they're pretty complex to break down if, say, we wanted to find the center of our largest contour. Let's simplify the task greatly by generating bounding rectangles for each contour.
+
+
+
+## VisionUtils
 ```Java
-
-
 import org.opencv.core.MatOfPoint;
 import org.opencv.core.Rect;
 
