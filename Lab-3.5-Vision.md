@@ -160,14 +160,41 @@ We will be learning to complete object detection using colors! In Ultimate Goal,
 Otsu-thresholding is a technique by which we check whether each pixel in an image is within a specified color range. Say we have these coins up above. We know these coins are extremely similar in color. It looks like they all are silverish grey, meaning they should all have a similar RGB value. What if we made a lower RGB threshold, and an upper RGB threshold specifying our color bounds. In other words, we only want pixels that lie within that RGB range. Well RGB entails three values, how does that work? Say our coins are of color (75, 75, 75). I'm going to take a guess and say that we should make our lower and upper bounds (60, 60, 60), and (95, 95, 95) respectively. Okay now that we have our thresholds, let's go through every pixel, and make sure each channel (R, G, and B) fits within this threshold. If it doesn't, let's make the pixel black. If it does, let's make the pixel white. By the end of our thresholding, we will receive a black and white image just like the second image above, outlining each coin. I cannot understate the importance of being able to finely tune your threshold values. You'll notice different color spaces like HSV or YCrCb, are more complex than a simple RGB scheme, but they will certainly make your life a lot easier when tuning for specific colors like blue or red. For example, instead of tuning for red, green, and blue, you could tune for a specific hue, how intense that color is, and then finally your margin for darkness or brightness. Being able to eliminate noise and boil your image down to your target is EXTREMELY IMPORTANT! There are lots and lots of techniques for thresholding which I will list down below. Please check these out on docs.opencv.org if you wish to finely tune your vision code!
 * [Gaussian Blur](https://en.wikipedia.org/wiki/Gaussian_blur#:~:text=In%20image%20processing%2C%20a%20Gaussian,image%20noise%20and%20reduce%20detail.): Blurs the image and eliminates noise
 * [Erosion & Dilation](https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html)
-* [Converting Images to other Color Spaces](https://www.geeksforgeeks.org/java-converting-image-grayscale-using-cvtcolor/) Conversion codes [here](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html)
+* [Converting Images to other Color Spaces](https://www.geeksforgeeks.org/java-converting-image-grayscale-using-cvtcolor/)
+* * Color Conversion codes [here](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html)
 <br></br>
 <br></br>
 ```Java
-// 
+// Make static integers for each HSV channel in your Dash_Vision file
+// Make a modifiedBlue Mat
+// explain the inRange() method
+// write the code here basically
+// why we use input.copyTo(output);
 ```
 ## Contours
-Okay, onto the very cool part now. You've probably been wondering how to retrieve an object from your thresholded image.
+Okay, onto the very cool part now. You've probably been wondering how to retrieve an object from your thresholded image. OpenCV has a datatype called MatOfPoint. This isn't an image, however. It's a datatype that contains a matrix of points (get it? Mat of Point?). These will be the outlining features of our object. How do we get the outlines of our object? We will use an OpenCV method called `findContours()` that will populate a list of these MatOfPoint datatypes. By the end, we will have a whole list of contours, where each contour is a whole matrix of little points that connect to form the outline of our object. Please read these articles here to understand how to go about this process:
+* [What is a contour?](https://docs.opencv.org/3.4/d4/d73/tutorial_py_contours_begin.html)
+* [What is a hierarchy?](https://docs.opencv.org/master/d9/d8b/tutorial_py_contours_hierarchy.html)
+<br></br>
+<br></br>
+Here's how one might go about generating a list of their contours from a thresholded image:
+```Java
+// Make sure you initialize a List<MatOfPoint> contours = new ArrayList<>(); in your DetectionPipeline attributes
+// Make sure you initialize a Mat hierarchy = new Mat(); in your Detection Pipeline attributes
+// Make sure you have a Scalar variable called green
+
+// Make contours a clean array list so that findContours() can populate it properly
+contours = new ArrayList<>();
+
+// If you don't know what RETR_TREE, or CHAIN_APPROX_SIMPLE does, please read back through the articles I listed.
+findContours(modifiedBlue, contours, hierarchy, RETR_TREE, CHAIN_APPROX_SIMPLE);
+
+// Iterate through list and draw each contour onto our display image
+for (int cnt_index=0; cnt_index < contours.size(); cnt_index++){
+    drawContours(output, contours, cnt_index, green, 2);
+}
+
+```
 
 ```Java
 
