@@ -149,7 +149,13 @@ Ready? Let's upload to the robot now and follow the instructions to see your cam
 <br></br>
 **Note: You cannot see your camera stream AFTER you press play.**
 
+## Object Detection
 
+We will be learning to complete object detection using colors! In Ultimate Goal, it's extremely important to be able to target the blue goal as it allowed auto-aiming. Additionally, one could use ring detection in order to be able to automate ring retrieval. The advantages and possibilities of vision code are limitless. We'll be learning a computer vision technique called Otsu-Thresholding.
+<br></br>
+<img src="https://github.com/Brickwolves/CodeCamp21Wiki/blob/main/osu-thresholded.png" width=1000, height=500></img>
+<br></br>
+Otsu-thresholding is a technique by which we check whether each pixel in an image is within a specified color range. Say we have these coins up above. We know these coins are extremely similar in color. It looks like they all are silverish grey, meaning they should all have a similar RGB value. What if we made a lower RGB threshold, and an upper RGB threshold specifying our color bounds. In other words, we only want pixels that lie within that RGB range. Well RGB entails three values, how does that work? Say our coins are of color (75, 75, 75). I'm going to take a guess and say that we should make our lower and upper bounds (60, 60, 60), and (95, 95, 95) respectively. Okay now that we have our thresholds, let's go through every pixel, and make sure each channel (R, G, and B) fits within this threshold. If it doesn't, let's make the pixel black. If it does, let's make the pixel white. By the end of our thresholding, we will receive a black and white image just like the second image above, outlining each coin.
 
 ```Java
 
