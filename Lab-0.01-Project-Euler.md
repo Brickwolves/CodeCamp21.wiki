@@ -1,7 +1,7 @@
 Welcome to Code Camp! We're going to begin by working on some warm-up problems that introduce some useful tools in programming.
 
 ### What's an IDE?
-An IDE is an Integrated Development Environment. In other words, it is an application to help us write code. It looks like this:
+An IDE is an Integrated Development Environment. In other words, it is an application to help us write code. Here's what one IDE might look like:
 
 ![image](https://user-images.githubusercontent.com/56227725/174904202-deac505b-f95f-43fd-98d2-f862bfbef371.png)
 
