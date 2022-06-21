@@ -1,5 +1,3 @@
-# Pre-Requisite Course Info
-
 Java is one of the most commonly used programming languages in the world. Developers use Java to build games like Minecraft, applications like Netflix, create Android phone applications, and so much more! In your case, you'll learn Java to program your very own robot. Prior to coming to CodeCamp, you should sign up for and complete part of the free [Code Academy Java Course](https://www.codecademy.com/learn/learn-java). Code Academy is a great free online resource and it's how I (Jamie) first learned to program when I was a rising freshman! Specifically, you must complete the following sections:
 1. [Hello World](https://www.codecademy.com/learn/learn-java/modules/learn-java-hello-world)
 2. [Variables](https://www.codecademy.com/learn/learn-java/modules/learn-java-variables)
