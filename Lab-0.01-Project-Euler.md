@@ -1,7 +1,14 @@
 Welcome to Code Camp! We're going to begin by working on some warm-up problems that introduce some useful tools in programming.
 
+### What's an IDE?
+An IDE is an Integrated Development Environment. In other words, it is an application to help us write code. It looks like this:
+
+![image](https://user-images.githubusercontent.com/56227725/174904202-deac505b-f95f-43fd-98d2-f862bfbef371.png)
+
+There are many IDEs out there. Visual Studio Code for example is an application that supports hundreds of programming languages like Python, Java, Javascript, etc. IntelliJ IDEA is an IDE specialized for writing and running standalone Java programs - programs that will run independently on your computer. Meanwhile, Android Studio is an IDE specialized for writing and uploading Java programs to Android devices - most people use Android Studio to develop Android phone applications. We need Android Studio in order to upload code to the robot's Control Hub - a.k.a. the brain of the robot. (FYI Android Studio is based on IntelliJ so the layout of the applications looks almost identical.)
+
 ### Using Intellij IDEA:
-Our IDE (or program we'll be coding in) for now is Intellij IDEA, which is very similiar to Android Studio, which is what FTC robots are actually coded in. Intellij, however, allows you to easily run code on the computer and not on the robot, so it works great for these Project Euler problems.
+We'll be using the Intellij IDEA for Lab 0.01 because we want to write and run Java programs on your computers. This is especially perfect for these Project Euler problems.
 
 ## Project Euler Problem #1
 If we list all the natural numbers below 10 that are multiples of 3 or 5, we get 3, 5, 6 and 9. The sum of these multiples is 23.
