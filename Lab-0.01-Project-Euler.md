@@ -22,3 +22,8 @@ This code can also be diagrammed, which is useful for visualizing code:
 The prime factors of 13195 are 5, 7, 13 and 29.
 
 What is the largest prime factor of the number 600851475143 ?
+
+P.S. If your computer is taking a long time, add some print statements to check out what's happening. 
+What if I told you there was a way to cut the runtime in half?
+
+P.P.S. Why is this critically important to encryption in bank systems?? Find out [HERE](https://youtu.be/M7kEpw1tn50)
