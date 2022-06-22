@@ -27,13 +27,19 @@ a list of options. Hover over **New**, and select **Java Class**. Call the class
 
 You'll see the right panel populate with a new Java file. Every Main class needs a main method! As a reminder, the main method has no return type (**void**) and takes an array of Strings called **args**. Let's print out a simple message to make sure it works.
 
-`
+```
 public class Main {
+    
+    // I am a comment
+    // Below me is the main method that has no return type
+    // and takes an array of Strings
     public void main(String args[]){
+        // This is a print statement that prints "Hello world!" to the console
         System.out.println("Hello world!");
     }
+
 }
-`
+```
 
 ## Project Euler Problem #1
 If we list all the natural numbers below 10 that are multiples of 3 or 5, we get 3, 5, 6 and 9. The sum of these multiples is 23.
