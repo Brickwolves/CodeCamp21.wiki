@@ -47,7 +47,7 @@ We need to add a **configuration**.
 3. Add an application
 4. Name it **Main**
 5. You'll notice under the Build and Run section that there's a way to select your Java SDK version (which is just the version of Java you'll be using to compile and run the code you wrote). Additionally, it'll ask you to specify where your Main class is. You can just type **Main** in there for now.
-6. Click Apply and Okay in the bottom right.
+6. Click Apply and OK in the bottom right.
 
 ![image](https://user-images.githubusercontent.com/56227725/175095197-011af627-21f8-4ebd-926e-0cabacfcf4ac.png)
 
