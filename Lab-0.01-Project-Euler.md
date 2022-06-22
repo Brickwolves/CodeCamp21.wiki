@@ -18,15 +18,14 @@ When you open IntelliJ select New Project. You will have several options, fill t
 3. Language: Java
 4. Build-System: IntelliJ
 5. JDK: Oracle 18.0.1 (I downloaded the JDK from [here](https://www.oracle.com/java/technologies/javase/jdk18-archive-downloads.html))
-6. Enable sample code
-7. Click Create
+6. Click Create
 
 You'll open up to a page like this:
 ![image](https://user-images.githubusercontent.com/56227725/174914710-1bc56f9d-dd35-451e-b48d-57bf6314d745.png)
 On the left side you'll see a vertical panel that will allow you to view your project files. Right click on the **src** folder and you'll see
 a list of options. Hover over **New**, and select **Java Class**. Call the class **Main** and hit enter to create it.
 
-You'll see the right panel populate with a new Java file. Every Main class needs a main method! As a reminder, the main method has no return type (**void**) and takes an array of Strings called **args**. Let's print out a simple message to make sure it works.
+You'll see the right panel populate with a new Java file. Every Main class needs a main method! As a reminder, the main method has no return type (**void**) and takes an array of Strings called **args**. (Ignore the static part for now) Let's print out a simple message to make sure it works.
 
 ```
 public class Main {
@@ -34,13 +33,26 @@ public class Main {
     // I am a comment
     // Below me is the main method that has no return type
     // and takes an array of Strings
-    public void main(String args[]){
+    public static void main(String args[]){
         // This is a print statement that prints "Hello world!" to the console
         System.out.println("Hello world!");
     }
-
 }
 ```
+
+You'll notice we still don't have a way to run the code though. The IDE needs to know where the main method is of the Main class in order to run it.
+We need to add a **configuration**.
+1. Click **Add Configuration** in the top right. 
+2. Click the + sign in the top left
+3. Add an application
+4. Name it **Main**
+5. You'll notice under the Build and Run section that there's a way to select your Java SDK version (which is just the version of Java you'll be using to compile and run the code you wrote). Additionally, it'll ask you to specify where your Main class is. You can just type **Main** in there for now.
+6. Click Apply and Okay in the bottom right.
+
+![image](https://user-images.githubusercontent.com/56227725/175095197-011af627-21f8-4ebd-926e-0cabacfcf4ac.png)
+
+
+Now that you've added a configuration to IntelliJ you're ready to run the code. There should be a green arrow in the top right of your IDE that will compile and run your code.
 
 ## Project Euler Problem #1
 If we list all the natural numbers below 10 that are multiples of 3 or 5, we get 3, 5, 6 and 9. The sum of these multiples is 23.
