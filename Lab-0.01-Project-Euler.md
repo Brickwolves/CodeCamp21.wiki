@@ -18,7 +18,8 @@ When you open IntelliJ select New Project. You will have several options, fill t
 3. Language: Java
 4. Build-System: IntelliJ
 5. JDK: Oracle 18.0.1 (I downloaded the JDK from [here](https://www.oracle.com/java/technologies/javase/jdk18-archive-downloads.html))
-6. Click Create
+6. Enable sample code
+7. Click Create
 
 You'll open up to a page like this:
 ![image](https://user-images.githubusercontent.com/56227725/174914710-1bc56f9d-dd35-451e-b48d-57bf6314d745.png)
