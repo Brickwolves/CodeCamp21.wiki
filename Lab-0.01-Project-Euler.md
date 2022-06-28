@@ -27,7 +27,7 @@ a list of options. Hover over **New**, and select **Java Class**. Call the class
 
 You'll see the right panel populate with a new Java file. Every Main class needs a main method! As a reminder, the main method has no return type (**void**) and takes an array of Strings called **args**. (Ignore the static part for now) Let's print out a simple message to make sure it works.
 
-```
+```Java
 public class Main {
     
     // I am a comment
@@ -69,6 +69,25 @@ By considering the terms in the Fibonacci sequence whose values do not exceed fo
 This code can also be diagrammed, which is useful for visualizing code:
 
 ![Diagram of Euler problem 2](https://github.com/CollinKeegan/githubwikiimages/blob/main/Diagram%20of%20Euler%202.png )
+
+## Mod Problem
+Create a function that computes the modulo of two Integers. The modulus operator, sometimes also called the remainder operator works on integers (and integer expressions) and yields the remainder when the first operand is divided by the second. Just like how the plus sign (+) represents addition, the percent sign (%) represents mod. Examples computations:
+```Java
+3 % 2 = 1 because 2 can divide 3 once, and has 1 as the remainder
+5 % 1 = 0 because 1 divides 5 evenly
+10 % 10 = 0 because 10 divides 10 evenly
+3 % 100 = 3 because 100 does not divide 3 at all, so 3 is the remainder.
+```
+
+Using a loop, replicate the mod function. The _mod()_ function will return an integer, and takes in two _ints_ called **a** and **b** as parameters.
+If you need help with the syntax, here's a start...
+```Java
+public int mod(int a, int b){
+    // Put your code here!
+    return 1;
+}
+```
+
 
 ## (Bonus) Project Euler Problem #3:
 The prime factors of 13195 are 5, 7, 13 and 29.
