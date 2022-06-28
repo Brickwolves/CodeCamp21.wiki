@@ -11,7 +11,7 @@ In essence, Driver Oriented Control separates _rotation_ from _translation_. In 
 
 ![image](https://user-images.githubusercontent.com/56227725/176305864-6f60cf86-6287-4668-a8de-7e08ec861670.png)
 
-Pretty cool right? This leveled up Wolfpack Machina's level of play throughout their first season, and we'll show you guys how to code it up for
+Pretty cool right? This leveled up Lupine's and Wolfpack Machina's level of play throughout their first season, and we'll show you guys how to code it up for
 your own robots! Let's get started
 
 # How to Code Driver-Oriented Control
