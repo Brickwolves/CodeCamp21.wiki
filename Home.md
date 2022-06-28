@@ -6,7 +6,7 @@ Welcome to the Waring Robotics Code Camp Wiki! Here you can find all our syllabu
 ### Week 1:
 * Lab -1
   - Intellij IDEA
-  - Project Euler Problems
+  - Project Euler Problems & Other Challenges
 * Android Studio and the FTC SDK
   - Rev Control Hub (video)
     - Basic motor movement and control (Lab)
