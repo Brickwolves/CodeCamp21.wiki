@@ -2,8 +2,7 @@
 
 In a basic steering system, drivers maneuver their robot relative to where the robot is facing. 
 
-![image](https://user-images.githubusercontent.com/56227725/176302396-3461781c-268d-444c-b4d2-c07efcc64594.png)&nbsp;&nbsp;&nbsp;
-![image](https://user-images.githubusercontent.com/56227725/176304190-99aae7c0-be23-401b-99d4-75afe6169f26.png)
+![image](https://user-images.githubusercontent.com/56227725/176305360-e2684e4f-0cb3-42a7-bb65-fe00c9b922a4.png)
 
 This works great for drivers, except when you add in all of the other game factors. FTC games are fast-paced and driver's must focus on a lot more  
 than just driving such as shooting rings (Ultimate Goal) or transporting ducks (Freight Frenzy). Steering needs to be intuitive for the users so that no matter what direction the robot is facing, movement on the joystick parallels the robot's movement on the field... enter **Driver Oriented Control**.
