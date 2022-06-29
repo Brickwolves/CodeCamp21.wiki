@@ -16,7 +16,20 @@ We use an android phone as the RC (there's some minor setup required to configur
 
 ![image](https://user-images.githubusercontent.com/56227725/176318658-74226440-41ba-4b3b-90d9-fcf03c48c08d.png)
 
-# How to connect to the computer
+
+# Uploading Code
+Usually, you can just open up Android Studio to your repository, and connect wirelessly via the ADB Plugin. However, if this is your first time connecting to a given robot you need to follow one extra step.
+
+0. (Make sure the robot is turned on...)
+1. On your computer, open up Android Studio to your FTC repository
+2. **If this is your first time connecting to the robot**, connect the RC directly with the computer (via a USB-C cable)
+3. Connect your computer's Wi-Fi to the robot's Wi-Fi
+4. Open the ADB Plugin panel (there should be a tab labeled **ADB** on the periphery of the screen)
+5. Click **Connect** in the ADB Plugin panel
+6. Click the green arrow in the top right to upload your code to the robot
+
+If you've uploaded to your robot once, then you may skip step 2. You'll be able to connect to the robot wirelessly from now on
+
 # Hardware maps
 # How to use the driver station and Rev Control Hub (rev control hub tutorial video?)
 Familiarity w/ PlugIns
