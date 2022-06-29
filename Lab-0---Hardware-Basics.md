@@ -1,8 +1,8 @@
 # General Setup
-There are two important components to controlling your robot: a **Robot Controller (RC)** and a **Driver Station**. The RC is the brain of the robot. Programmers upload code to the RC, and, potentially with an Expansion Hub, plug in the motors and other necessary hardware. Meanwhile, the Driver Station wirelessly connects to the RC and allows users to control the RC with a game controller (such as an xbox controller). There are two ways of achieving this connection. 
+There are two important components to controlling your robot: a **Robot Controller (RC)** and a **Driver Station**. The RC is the brain of the robot. Programmers upload code to the RC, and, potentially with an Expansion Hub, plug in the motors and other necessary hardware. Meanwhile, the Driver Station wirelessly connects to the RC and allows users to control the RC with a game controller (such as an xbox controller). There are two methods of achieving this connection. 
 
 ## Method 1
-We use a Rev Control Hub as the RC, and an android phone as the driver station. The Rev Control Hub is secured onto the robot chassis and hardware such as motors or an Expansion Hub are plugged into the Control Hub. The android phone and connects to the Rev Control Hub and we plug in an xbox controller into the android phone to control the robot.
+We use a Rev Control Hub as the RC, and an android phone as the driver station. The Rev Control Hub is secured onto the robot chassis and hardware (such as motors or an Expansion Hub) is plugged into the Control Hub. The android phone connects to the Rev Control Hub and we plug an Xbox controller into the android phone to control the robot.
 
 **Watch this [video](https://drive.google.com/file/d/1zZS5ZB9N5QBI3igljWWvoF2jiXqou5tk/view?usp=sharing) to get an in-depth explanation from Collin about connecting to a Rev Control Hub.**
 
@@ -16,7 +16,6 @@ We use an android phone as the RC (there's some minor setup required to configur
 
 ![image](https://user-images.githubusercontent.com/56227725/176318658-74226440-41ba-4b3b-90d9-fcf03c48c08d.png)
 
-# How API works
 # How to connect to the computer
 # Hardware maps
 # How to use the driver station and Rev Control Hub (rev control hub tutorial video?)
