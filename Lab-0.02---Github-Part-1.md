@@ -38,10 +38,10 @@ What does it mean to **pull** a repository. Pulling means retrieving a repositor
 
 ![image](https://user-images.githubusercontent.com/56227725/176973237-e0b730d2-f42a-4aac-abad-7533b8bc9595.png)
 
-3. If you haven't used a terminal or command prompt before, it's basically an application that allows you to navigate your computer's file system and run commands using just text-based input. For example, you can navigate between folders using the `cd` command ('cd' stands for Change Directory). Additionally, the `ls` command will 'list' all files in your current directory, and `pwd` will 'print' the 'working directory' (the one you're currently in). Try out these commands and correlate what you see with Finder (for mac) or File Explorer (for windows)
-  i. Type in `pwd` to find what directory you're currently in.
-  ii. Type in `ls` to list your files in that directory. 
-  iii. Once you're done, please 'cd' to the Documents/Github by typing in the following: `cd ~/Document/Github`.
+3. If you haven't used a terminal or command prompt before, it's basically an application that allows you to navigate your computer's file system and run commands using just text-based input. For example, you can navigate between folders using the `cd` command ('cd' stands for Change Directory). Additionally, the `ls` command will 'list' all files in your current directory, and `pwd` will 'print' the 'working directory' (the one you're currently in). Try out these commands and correlate what you see with Finder (for mac) or File Explorer (for windows). You can open up these applications by searching via Spotlight or Start bar.
+	1. Type in `pwd` to find what directory you're currently in.
+	2. Type in `ls` to list your files in that directory. 
+	3. Once you're done, please 'cd' to the Documents/Github by typing in the following: `cd ~/Document/Github`.
 
 
 ## Github Desktop
