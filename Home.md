@@ -2,7 +2,7 @@ Welcome to the Waring Robotics Code Camp Wiki! Here you can find all our syllabu
  * [Resources](https://github.com/Brickwolves/CC21/wiki/Resources)
  * [Slides](https://github.com/Brickwolves/CC21/wiki/Slides)
 
-### Pre-Requisite Information [HERE!!!](https://github.com/Brickwolves/CodeCamp21/wiki/Pre-Requisite-Course-Info)
+### [Pre-Requisite Information ](https://github.com/Brickwolves/CodeCamp21/wiki/Pre-Requisite-Course-Info)
 ### Week 1:
 * Lab -1
   - Intellij IDEA
